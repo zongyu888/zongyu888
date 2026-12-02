@@ -2,7 +2,10 @@ name: Generate Snake
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    # UTC 15:10 = 北京 23:10,放在当天打卡(09:23/16:47/21:31)全部跑完之后
+    - cron: "10 15 * * *"
+    # UTC 04:10 = 北京 12:10,中午补一次,让白天也能看到最新格子
+    - cron: "10 4 * * *"
   workflow_dispatch:
 
 jobs:
